@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Física para a Prova ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #f4a7b9;
+    --blush: #fce4ec;
+    --lilac: #e1bee7;
+    --lavender: #d1c4e9;
+    --mint: #b2dfdb;
+    --cream: #fff8f0;
+    --text: #4a3550;
+    --text-light: #7a6080;
+    --white: #ffffff;
+    --shadow: rgba(180,130,160,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #f8bbd0 0%, #e1bee7 50%, #d1c4e9 100%);
+    padding: 60px 20px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 150px; height: 150px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--text);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+  }
+  header p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px;
+    background: var(--white);
+    box-shadow: 0 2px 20px var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--text);
+    background: var(--blush);
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+  nav a:hover { background: var(--rose); color: white; transform: translateY(-2px); }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  /* SECTION */
+  .section {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 36px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 30px var(--shadow);
+    border-top: 5px solid var(--rose);
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    color: var(--text);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section .badge {
+    background: var(--blush);
+    color: var(--text-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-weight: 500;
+  }
+  .section h3 {
+    font-size: 1rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  /* RESUMO BOX */
+  .resumo {
+    background: linear-gradient(135deg, var(--blush), var(--lilac));
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 24px;
+  }
+  .resumo h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .resumo p { font-size: 0.95rem; line-height: 1.7; margin-bottom: 10px; }
+  .resumo ul { padding-left: 20px; }
+  .resumo ul li { font-size: 0.95rem; line-height: 1.7; margin-bottom: 6px; }
+
+  /* FORMULA */
+  .formula-box {
+    background: var(--text);
+    color: var(--white);
+    border-radius: 14px;
+    padding: 20px 26px;
+    margin: 18px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .formula-box .label { font-size: 0.78rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 1px; }
+  .formula-box .formula { font-size: 1.3rem; font-family: 'Playfair Display', serif; }
+  .formula-box .desc { font-size: 0.85rem; opacity: 0.75; }
+
+  /* QUESTAO RESOLVIDA */
+  .questao {
+    border: 2px solid var(--lilac);
+    border-radius: 16px;
+    padding: 22px;
+    margin-top: 22px;
+  }
+  .questao .q-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .questao .q-num {
+    background: var(--rose);
+    color: white;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .questao .q-title { font-weight: 600; color: var(--text); font-size: 0.95rem; }
+  .questao .enunciado { font-size: 0.95rem; line-height: 1.65; color: var(--text); margin-bottom: 14px; }
+  .resolucao {
+    background: #fef6f9;
+    border-left: 3px solid var(--rose);
+    border-radius: 0 12px 12px 0;
+    padding: 14px 18px;
+  }
+  .resolucao p { font-size: 0.9rem; line-height: 1.7; margin-bottom: 6px; }
+  .resolucao .resposta {
+    margin-top: 10px;
+    font-weight: 700;
+    color: #c2185b;
+    font-size: 1rem;
+  }
+
+  /* QUIZ */
+  .quiz-container { margin-top: 10px; }
+  .quiz-question {
+    background: var(--blush);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .quiz-question p { font-size: 0.95rem; font-weight: 600; margin-bottom: 14px; color: var(--text); }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-options button {
+    background: var(--white);
+    border: 2px solid var(--lilac);
+    border-radius: 12px;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .quiz-options button:hover { border-color: var(--rose); background: #fff0f5; }
+  .quiz-options button.correta { background: #e8f5e9; border-color: #81c784; color: #2e7d32; }
+  .quiz-options button.errada { background: #fce4ec; border-color: #e57373; color: #c62828; }
+  .quiz-options button:disabled { cursor: default; }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: #e8f5e9; color: #2e7d32; }
+  .quiz-feedback.no { background: #fce4ec; color: #c62828; }
+
+  .score-box {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, var(--blush), var(--lavender));
+    border-radius: 20px;
+    display: none;
+  }
+  .score-box.show { display: block; }
+  .score-box h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 8px; }
+  .score-box p { font-size: 1rem; color: var(--text-light); }
+
+  #btn-quiz {
+    display: block;
+    margin: 24px auto 0;
+    background: linear-gradient(135deg, var(--rose), var(--lavender));
+    color: white;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s;
+  }
+  #btn-quiz:hover { transform: scale(1.04); }
+
+  /* DIVIDER */
+  .divider {
+    text-align: center;
+    color: var(--rose);
+    font-size: 1.4rem;
+    margin: 10px 0 20px;
+    letter-spacing: 8px;
+  }
+
+  /* SCROLL TOP */
+  #scrollTop {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--rose);
+    color: white;
+    border: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(244,167,185,0.5);
+    transition: transform 0.2s;
+    z-index: 999;
+  }
+  #scrollTop:hover { transform: scale(1.1); }
+
+  @media(max-width:600px) {
+    .section { padding: 24px 18px; }
+    header { padding: 40px 16px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>✨ Física para a Prova ✨</h1>
+  <p>Resumo completo com questões resolvidas e quiz — só o que cai!</p>
+</header>
+
+<nav>
+  <a href="#mu">📐 Mov. Uniforme</a>
+  <a href="#muv-teoria">📖 MUV — Teoria</a>
+  <a href="#muv-calc">🧮 MUV — Cálculos</a>
+  <a href="#parabolico">🌊 Mov. Parabólico</a>
+  <a href="#quiz">🌸 Quiz</a>
+</nav>
+
+<main>
+
+  <!-- ===================== QUESTÕES 1 e 2 ===================== -->
+  <section class="section" id="mu" style="animation-delay:0.1s">
+    <h2>📐 Movimento Uniforme <span class="badge">Questões 1 e 2</span></h2>
+    <h3>Cálculo de Movimento Uniforme (MU)</h3>
+
+    <div class="resumo">
+      <h4>📌 Resumo rápido</h4>
+      <p><strong>O que é?</strong> O objeto se move com velocidade <em>constante</em> em linha reta. Não acelera, não desacelera.</p>
+      <ul>
+        <li>Velocidade constante → aceleração = 0</li>
+        <li>O espaço percorrido aumenta de forma igual a cada segundo</li>
+        <li>Gráfico <em>espaço × tempo</em>: linha reta inclinada</li>
+        <li>Gráfico <em>velocidade × tempo</em>: linha reta horizontal</li>
+      </ul>
+    </div>
+
+    <div class="formula-box">
+      <span class="label">Fórmula principal</span>
+      <span class="formula">v = ΔS / Δt</span>
+      <span class="desc">v = velocidade (m/s) &nbsp;|&nbsp; ΔS = deslocamento (m) &nbsp;|&nbsp; Δt = tempo (s)</span>
+    </div>
+    <div class="formula-box">
+      <span class="label">Posição (onde o objeto está)</span>
+      <span class="formula">S = S₀ + v · t</span>
+      <span class="desc">S₀ = posição inicial &nbsp;|&nbsp; v = velocidade &nbsp;|&nbsp; t = tempo</span>
+    </div>
+
+    <div class="divider">· · ·</div>
+
+    <!-- Q1 -->
+    <div class="questao">
+      <div class="q-header">
+        <div class="q-num">1</div>
+        <div class="q-title">Cálculo de velocidade</div>
+      </div>
+      <p class="enunciado">Um carro percorre 150 km em 2 horas com velocidade constante. Qual é a sua velocidade média?</p>
+      <div class="resolucao">
+        <p><strong>Dados:</strong> ΔS = 150 km &nbsp;|&nbsp; Δt = 2 h</p>
+        <p><strong>Fórmula:</strong> v = ΔS / Δt</p>
+        <p><strong>Cálculo:</strong> v = 150 / 2</p>
+        <p class="resposta">✅ v = 75 km/h</p>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="questao">
+      <div class="q-header">
+        <div class="q-num">2</div>
+        <div class="q-title">Encontrar o instante de encontro</div>
+      </div>
+      <p class="enunciado">Dois carros partem em sentidos opostos de pontos distantes 300 km. O carro A tem velocidade de 60 km/h e o carro B, 40 km/h. Em quanto tempo eles se encontram?</p>
+      <div class="resolucao">
+        <p><strong>Ideia:</strong> Quando se movem um em direção ao outro, somamos as velocidades.</p>
+        <p><strong>Velocidade de aproximação:</strong> v = 60 + 40 = 100 km/h</p>
+        <p><strong>Fórmula:</strong> t = d / v = 300 / 100</p>
+        <p class="resposta">✅ t = 3 horas</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUESTÃO 3 — TEORIA MUV ===================== -->
+  <section class="section" id="muv-teoria" style="animation-delay:0.2s">
+    <h2>📖 Movimento Variado <span class="badge">Questão 3 — Teoria</span></h2>
+    <h3>Entender os conceitos sem precisar calcular</h3>
+
+    <div class="resumo">
+      <h4>📌 Resumo rápido</h4>
+      <ul>
+        <li><strong>Movimento Uniformemente Variado (MUV):</strong> a velocidade muda de forma constante → aceleração constante (≠ 0)</li>
+        <li><strong>Acelerado:</strong> velocidade e aceleração têm o mesmo sentido. O objeto vai ficando mais rápido.</li>
+        <li><strong>Retardado (frenagem):</strong> velocidade e aceleração têm sentidos opostos. O objeto vai desacelerando.</li>
+        <li><strong>Aceleração escalar média (a):</strong> variação de velocidade por unidade de tempo</li>
+        <li><strong>Gráfico v × t:</strong> linha reta inclinada (subindo = acelerado, descendo = retardado)</li>
+        <li><strong>Gráfico a × t:</strong> linha reta horizontal (aceleração constante)</li>
+        <li><strong>Área sob gráfico v × t</strong> = deslocamento</li>
+      </ul>
+    </div>
+
+    <div class="formula-box">
+      <span class="label">Aceleração</span>
+      <span class="formula">a = Δv / Δt = (v - v₀) / t</span>
+      <span class="desc">Unidade: m/s²</span>
+    </div>
+
+    <div class="questao">
+      <div class="q-header">
+        <div class="q-num">3</div>
+        <div class="q-title">Questão teórica — Identificar o movimento</div>
+      </div>
+      <p class="enunciado">Um objeto parte do repouso e após 5 segundos atinge 20 m/s. O movimento é uniformemente variado? Qual é o tipo (acelerado ou retardado)?</p>
+      <div class="resolucao">
+        <p><strong>Partiu do repouso</strong> → v₀ = 0</p>
+        <p><strong>Velocidade aumentou</strong> → o movimento é <em>acelerado</em></p>
+        <p><strong>A aceleração é constante?</strong> Sim, pois não há indicação de mudança → é <strong>MUV</strong></p>
+        <p><strong>Aceleração:</strong> a = (20 - 0) / 5 = 4 m/s²</p>
+        <p class="resposta">✅ MUV acelerado, com a = 4 m/s²</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUESTÕES 4 e 5 — CÁLCULO MUV ===================== -->
+  <section class="section" id="muv-calc" style="animation-delay:0.3s">
+    <h2>🧮 Cálculo de MUV <span class="badge">Questões 4 e 5</span></h2>
+    <h3>Equações do Movimento Uniformemente Variado</h3>
+
+    <div class="resumo">
+      <h4>📌 Resumo rápido</h4>
+      <p>Duas equações principais que você <strong>precisa saber de cor:</strong></p>
+      <ul>
+        <li><strong>1ª equação:</strong> encontra a velocidade em qualquer instante</li>
+        <li><strong>2ª equação (Torricelli):</strong> quando não tem o tempo — relaciona velocidade e espaço</li>
+        <li><strong>3ª equação:</strong> encontra o deslocamento</li>
+      </ul>
+    </div>
+
+    <div class="formula-box">
+      <span class="label">1ª Equação — velocidade</span>
+      <span class="formula">v = v₀ + a · t</span>
+      <span class="desc">v = vel. final &nbsp;|&nbsp; v₀ = vel. inicial &nbsp;|&nbsp; a = aceleração &nbsp;|&nbsp; t = tempo</span>
+    </div>
+    <div class="formula-box">
+      <span class="label">2ª Equação — deslocamento</span>
+      <span class="formula">S = S₀ + v₀·t + ½·a·t²</span>
+      <span class="desc">S = posição final &nbsp;|&nbsp; S₀ = posição inicial</span>
+    </div>
+    <div class="formula-box">
+      <span class="label">Equação de Torricelli (sem tempo)</span>
+      <span class="formula">v² = v₀² + 2·a·ΔS</span>
+      <span class="desc">Usada quando o enunciado não dá ou não pede o tempo</span>
+    </div>
+
+    <div class="divider">· · ·</div>
+
+    <!-- Q4 -->
+    <div class="questao">
+      <div class="q-header">
+        <div class="q-num">4</div>
+        <div class="q-title">Velocidade final e deslocamento</div>
+      </div>
+      <p class="enunciado">Um carro parte do repouso com aceleração constante de 3 m/s². Qual é sua velocidade após 8 segundos? E qual o espaço percorrido?</p>
+      <div class="resolucao">
+        <p><strong>Dados:</strong> v₀ = 0 &nbsp;|&nbsp; a = 3 m/s² &nbsp;|&nbsp; t = 8 s</p>
+        <p><strong>Velocidade:</strong> v = v₀ + a·t = 0 + 3·8</p>
+        <p><strong>v = 24 m/s</strong></p>
+        <br>
+        <p><strong>Deslocamento:</strong> S = v₀·t + ½·a·t² = 0 + ½·3·64</p>
+        <p class="resposta">✅ v = 24 m/s &nbsp;|&nbsp; S = 96 m</p>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="questao">
+      <div class="q-header">
+        <div class="q-num">5</div>
+        <div class="q-title">Torricelli — sem tempo</div>
+      </div>
+      <p class="enunciado">Um carro viaja a 20 m/s e freia com desaceleração de 4 m/s². Qual a distância percorrida até parar?</p>
+      <div class="resolucao">
+        <p><strong>Dados:</strong> v₀ = 20 m/s &nbsp;|&nbsp; v = 0 (para) &nbsp;|&nbsp; a = −4 m/s² (frenagem)</p>
+        <p><strong>Torricelli:</strong> v² = v₀² + 2·a·ΔS</p>
+        <p>0 = 400 + 2·(−4)·ΔS</p>
+        <p>8·ΔS = 400</p>
+        <p>ΔS = 400/8</p>
+        <p class="resposta">✅ ΔS = 50 metros</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUESTÃO 6 — PARABÓLICO ===================== -->
+  <section class="section" id="parabolico" style="animation-delay:0.4s">
+    <h2>🌊 Movimento Parabólico e Oblíquo <span class="badge">Questão 6 — Teoria</span></h2>
+    <h3>Entender o conceito — sem cálculos complicados</h3>
+
+    <div class="resumo">
+      <h4>📌 O que é Movimento Parabólico?</h4>
+      <p>É quando um objeto é lançado e faz uma <strong>trajetória em formato de parábola</strong> (como uma bola chutada ou uma pedra jogada).</p>
+      <p>A ideia principal: o movimento é dividido em <strong>dois ao mesmo tempo:</strong></p>
+      <ul>
+        <li>⟶ <strong>Horizontal (MU):</strong> velocidade constante, sem aceleração</li>
+        <li>⟷ <strong>Vertical (MUV):</strong> ação da gravidade (g ≈ 10 m/s²), aceleração para baixo</li>
+      </ul>
+    </div>
+
+    <div class="resumo" style="background: linear-gradient(135deg, var(--mint), var(--lavender))">
+      <h4>📌 Lançamento Oblíquo vs. Horizontal</h4>
+      <ul>
+        <li><strong>Horizontal:</strong> objeto lançado paralelamente ao solo (ex: bola rolando e caindo de uma mesa). Velocidade inicial só na horizontal.</li>
+        <li><strong>Oblíquo:</strong> objeto lançado com ângulo (ex: bola de futebol). Velocidade inicial tem componentes horizontal e vertical.</li>
+      </ul>
+    </div>
+
+    <div class="formula-box">
+      <span class="label">Componentes do lançamento oblíquo</span>
+      <span class="formula">v₀ₓ = v₀ · cos θ &nbsp;&nbsp;&nbsp; v₀ᵧ = v₀ · sen θ</span>
+      <span class="desc">θ = ângulo de lançamento &nbsp;|&nbsp; ₓ = horizontal &nbsp;|&nbsp; ᵧ = vertical</span>
+    </div>
+    <div class="formula-box">
+      <span class="label">Ponto mais alto (altura máxima)</span>
+      <span class="formula">No topo: velocidade vertical = 0</span>
+      <span class="desc">A velocidade horizontal nunca muda durante o voo</span>
+    </div>
+
+    <div class="questao">
+      <div class="q-header">
+        <div class="q-num">6</div>
+        <div class="q-title">Questão teórica — Parabólico</div>
+      </div>
+      <p class="enunciado">Uma bola é lançada obliquamente com velocidade de 30 m/s a 30° com a horizontal. Qual é a velocidade horizontal ao longo de todo o voo? E o que acontece com a velocidade vertical no ponto mais alto?</p>
+      <div class="resolucao">
+        <p><strong>Componente horizontal:</strong></p>
+        <p>v₀ₓ = 30 · cos30° = 30 · (√3/2) ≈ 30 · 0,87 ≈ <strong>26 m/s</strong> → permanece constante!</p>
+        <br>
+        <p><strong>No ponto mais alto:</strong></p>
+        <p>A velocidade vertical é <strong>zero</strong> (o objeto para de subir antes de começar a descer).</p>
+        <p>A velocidade horizontal continua sendo ~26 m/s.</p>
+        <p class="resposta">✅ v horizontal = constante ≈ 26 m/s &nbsp;|&nbsp; v vertical no topo = 0</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUIZ ===================== -->
+  <section class="section" id="quiz" style="animation-delay:0.5s; border-top-color: var(--lavender)">
+    <h2>🌸 Quiz <span class="badge">Teste seus conhecimentos!</span></h2>
+    <h3>6 perguntas — uma por questão da prova</h3>
+
+    <div class="quiz-container" id="quizArea">
+
+      <!-- 1 -->
+      <div class="quiz-question" data-correta="b">
+        <p>1️⃣ Um carro percorre 240 km em 3 horas com velocidade constante. Qual é a velocidade?</p>
+        <div class="quiz-options">
+          <button onclick="responder(this, 'a')">a) 60 km/h</button>
+          <button onclick="responder(this, 'b')">b) 80 km/h</button>
+          <button onclick="responder(this, 'c')">c) 72 km/h</button>
+          <button onclick="responder(this, 'd')">d) 90 km/h</button>
+        </div>
+        <div class="quiz-feedback" id="fb0"></div>
+      </div>
+
+      <!-- 2 -->
+      <div class="quiz-question" data-correta="c">
+        <p>2️⃣ Dois carros partem um de encontro ao outro distantes 400 km, com velocidades 80 km/h e 120 km/h. Em que tempo se encontram?</p>
+        <div class="quiz-options">
+          <button onclick="responder(this, 'a')">a) 1,5 horas</button>
+          <button onclick="responder(this, 'b')">b) 3 horas</button>
+          <button onclick="responder(this, 'c')">c) 2 horas</button>
+          <button onclick="responder(this, 'd')">d) 2,5 horas</button>
+        </div>
+        <div class="quiz-feedback" id="fb1"></div>
+      </div>
+
+      <!-- 3 -->
+      <div class="quiz-question" data-correta="a">
+        <p>3️⃣ Em um MUV, a velocidade de um objeto aumenta de 10 m/s para 40 m/s em 6 segundos. Como é esse movimento?</p>
+        <div class="quiz-options">
+          <button onclick="responder(this, 'a')">a) Uniformemente variado acelerado</button>
+          <button onclick="responder(this, 'b')">b) Uniformemente variado retardado</button>
+          <button onclick="responder(this, 'c')">c) Uniforme</button>
+          <button onclick="responder(this, 'd')">d) Variado não uniforme</button>
+        </div>
+        <div class="quiz-feedback" id="fb2"></div>
+      </div>
+
+      <!-- 4 -->
+      <div class="quiz-question" data-correta="d">
+        <p>4️⃣ Um objeto parte do repouso com aceleração de 5 m/s². Qual sua velocidade após 6 segundos?</p>
+        <div class="quiz-options">
+          <button onclick="responder(this, 'a')">a) 25 m/s</button>
+          <button onclick="responder(this, 'b')">b) 20 m/s</button>
+          <button onclick="responder(this, 'c')">c) 15 m/s</button>
+          <button onclick="responder(this, 'd')">d) 30 m/s</button>
+        </div>
+        <div class="quiz-feedback" id="fb3"></div>
+      </div>
+
+      <!-- 5 -->
+      <div class="quiz-question" data-correta="b">
+        <p>5️⃣ Um carro vai a 30 m/s e desacelera a 5 m/s². Que distância percorre até parar? (Use Torricelli)</p>
+        <div class="quiz-options">
+          <button onclick="responder(this, 'a')">a) 80 m</button>
+          <button onclick="responder(this, 'b')">b) 90 m</button>
+          <button onclick="responder(this, 'c')">c) 100 m</button>
+          <button onclick="responder(this, 'd')">d) 60 m</button>
+        </div>
+        <div class="quiz-feedback" id="fb4"></div>
+      </div>
+
+      <!-- 6 -->
+      <div class="quiz-question" data-correta="a">
+        <p>6️⃣ Em um lançamento parabólico, o que acontece com a velocidade horizontal durante todo o voo?</p>
+        <div class="quiz-options">
+          <button onclick="responder(this, 'a')">a) Permanece constante</button>
+          <button onclick="responder(this, 'b')">b) Diminui progressivamente</button>
+          <button onclick="responder(this, 'c')">c) Aumenta progressivamente</button>
+          <button onclick="responder(this, 'd')">d) É zero no ponto mais alto</button>
+        </div>
+        <div class="quiz-feedback" id="fb5"></div>
+      </div>
+
+    </div>
+
+    <div class="score-box" id="scoreBox">
+      <h3 id="scoreText">🌸</h3>
+      <p id="scoreSub"></p>
+    </div>
+
+    <button id="btn-quiz" onclick="verPontuacao()">Ver minha pontuação 🌸</button>
+  </section>
+
+</main>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  const feedbacks = [
+    "v = 240/3 = 80 km/h ✨",
+    "Velocidade de aproximação = 80+120 = 200 km/h → t = 400/200 = 2 horas 💕",
+    "Velocidade aumentou → MUV acelerado! 🌸",
+    "v = v₀ + a·t = 0 + 5·6 = 30 m/s 🎀",
+    "v² = v₀² + 2·a·ΔS → 0 = 900 - 10·ΔS → ΔS = 90 m 🌷",
+    "No lançamento parabólico, horizontal = MU → velocidade constante! 💫"
+  ];
+
+  let respostas = new Array(6).fill(null);
+
+  function responder(btn, opcao) {
+    const questao = btn.closest('.quiz-question');
+    const correta = questao.dataset.correta;
+    const idx = [...document.querySelectorAll('.quiz-question')].indexOf(questao);
+    const buttons = questao.querySelectorAll('button');
+    const fb = document.getElementById('fb' + idx);
+
+    if (respostas[idx] !== null) return;
+    respostas[idx] = opcao;
+
+    buttons.forEach(b => b.disabled = true);
+
+    if (opcao === correta) {
+      btn.classList.add('correta');
+      fb.className = 'quiz-feedback ok show';
+      fb.textContent = '✅ Correto! ' + feedbacks[idx];
+    } else {
+      btn.classList.add('errada');
+      fb.className = 'quiz-feedback no show';
+      fb.textContent = '❌ Errado! ' + feedbacks[idx];
+      buttons.forEach(b => {
+        if (b.textContent.startsWith(correta + ')')) b.classList.add('correta');
+      });
+    }
+  }
+
+  function verPontuacao() {
+    const acertos = respostas.filter((r, i) => {
+      const q = document.querySelectorAll('.quiz-question')[i];
+      return r === q.dataset.correta;
+    }).length;
+
+    const box = document.getElementById('scoreBox');
+    const t = document.getElementById('scoreText');
+    const sub = document.getElementById('scoreSub');
+
+    box.classList.add('show');
+    t.textContent = `Você acertou ${acertos} de 6! 🌸`;
+
+    if (acertos === 6) sub.textContent = "Perfeito! Você tá pronta pra arrasar na prova! 💅✨";
+    else if (acertos >= 4) sub.textContent = "Muito bem! Revise os erros e vai gabaritar! 🌷";
+    else if (acertos >= 2) sub.textContent = "Bom começo! Releia os resumos e tente de novo. 💕";
+    else sub.textContent = "Não desiste! Revise tudo com calma, você consegue! 🎀";
+
+    box.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // scroll top visibility
+  window.addEventListener('scroll', () => {
+    document.getElementById('scrollTop').style.opacity = window.scrollY > 300 ? '1' : '0';
+  });
+</script>
+</body>
+</html>
